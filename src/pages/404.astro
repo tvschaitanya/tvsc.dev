@@ -1,30 +1,19 @@
 ---
-import "../styles/global.css";
-import { siteName } from "../site";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<!doctype html>
-<html lang="en" data-theme="dark">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="robots" content="noindex" />
-        <title>Page not found — {siteName}</title>
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    </head>
-    <body>
-        <main class="wrap">
-            <div class="error-page">
-                <p class="status" aria-hidden="true">404<span>.</span></p>
-                <h1>Page not found</h1>
-                <p class="description">The page you’re looking for may have moved or been removed.</p>
-                <a class="home-link" href="/">
-                    <span aria-hidden="true">←</span> Back to homepage
-                </a>
-            </div>
-        </main>
-    </body>
-</html>
+<Layout title="Page not found" bare>
+    <main class="wrap">
+        <div class="error-page">
+            <p class="status" aria-hidden="true">404<span>.</span></p>
+            <h1>Page not found</h1>
+            <p class="description">The page you’re looking for may have moved or been removed.</p>
+            <a class="home-link" href="/">
+                <span aria-hidden="true">←</span> Back to homepage
+            </a>
+        </div>
+    </main>
+</Layout>
 
 <style>
     main {
