@@ -10,7 +10,6 @@
   --muted:color-mix(in srgb,var(--deep) 72%,var(--paper));
   --line:color-mix(in srgb,var(--deep) 23%,transparent);
   --accent:var(--blue);
-  --accent-ink:var(--paper);
   --action:var(--blue);
   --action-ink:var(--paper);
   --font-display:'Funnel Display',system-ui,sans-serif;
@@ -21,10 +20,8 @@
   --gutter:64px;
   --nav-height:72px;
   --radius:8px;
-  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;
-  --t-lead:20px;
+  --s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;
   --ease-out:cubic-bezier(.23,1,.32,1);
-  --ease-in-out:cubic-bezier(.77,0,.175,1);
   color-scheme:light;
 }
 :root[data-theme='dark'] {
@@ -37,7 +34,7 @@
 }
 * { box-sizing:border-box; }
 html { scroll-padding-top:calc(var(--nav-height) + 24px); }
-@media(prefers-reduced-motion:no-preference) { html[data-type='software'] { scroll-behavior:smooth; } }
+@media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
 body { margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-text);-webkit-font-smoothing:antialiased; }
 a { color:inherit;text-decoration:none; }
 button { font:inherit; }

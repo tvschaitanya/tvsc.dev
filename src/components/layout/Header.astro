@@ -1,5 +1,4 @@
 ---
-const siteName = "Chaitanya's Portfolio";
 const navigation = [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
@@ -8,6 +7,7 @@ const navigation = [
     { label: "Contact", href: "#contact" },
 ];
 import ThemeToggle from "./ThemeToggle.astro";
+import { siteName } from "../../site";
 ---
 
 <header class="site-header">
@@ -35,7 +35,7 @@ import ThemeToggle from "./ThemeToggle.astro";
     </div>
 </header>
 <script>
-    import { initNavigation } from "../scripts/navigation";
+    import { initNavigation } from "../../scripts/navigation";
     initNavigation();
 </script>
 <style>

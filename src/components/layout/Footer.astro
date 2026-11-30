@@ -1,6 +1,5 @@
 ---
 const contact = {
-    siteName: "Chaitanya's Portfolio",
     email: "tvschaitanya@outlook.com",
     description:
         "I’m open to opportunities in cloud and AI, thoughtful conversations, and learning from others. Feel free to say hello.",
@@ -11,9 +10,10 @@ const socialLinks = [
     { label: "Hashnode", href: "https://tvschaitanya.hashnode.dev/" },
     { label: "Photography", href: "https://photos.tvsc.dev/" },
 ];
-import SectionLabel from "./ui/SectionLabel.astro";
-import Icon from "./ui/Icon.astro";
-import SectionArtwork from "./SectionArtwork.astro";
+import { ArrowUpRight } from "@lucide/astro";
+import SectionLabel from "../ui/SectionLabel.astro";
+import ContactArt from "../art/ContactArt.astro";
+import { siteName } from "../../site";
 ---
 
 <footer id="contact" aria-labelledby="contact-title">
@@ -29,7 +29,7 @@ import SectionArtwork from "./SectionArtwork.astro";
                     <nav class="contact-links" aria-label="Contact links">
                         <a href={`mailto:${contact.email}`}>
                             <span>Email</span>
-                            <Icon size={18} />
+                            <ArrowUpRight size={18} stroke-width={1.5} aria-hidden="true" />
                         </a>
                         {socialLinks.map((link) => (
                             <a
@@ -38,19 +38,19 @@ import SectionArtwork from "./SectionArtwork.astro";
                                 rel="noopener noreferrer"
                             >
                                 <span>{link.label}</span>
-                                <Icon size={18} />
+                                <ArrowUpRight size={18} stroke-width={1.5} aria-hidden="true" />
                             </a>
                         ))}
                     </nav>
                 </div>
-                <SectionArtwork variant="contact" />
+                <ContactArt />
             </div>
         </div>
     </div>
     <div class="footer-base">
         <div class="wrap footer-bottom">
             <span>
-                {contact.siteName} <span class="copyright">© 2026</span>
+                {siteName} <span class="copyright">© 2026</span>
             </span>
             <a
                 class="back-to-top"

@@ -1,6 +1,6 @@
 ---
 import Button from "../ui/Button.astro";
-import Icon from "../ui/Icon.astro";
+import { ArrowDown } from "@lucide/astro";
 
 const introduction = {
     firstName: "Chaitanya",
@@ -36,7 +36,7 @@ const introduction = {
             <div class="hero-actions" data-hero-item>
                 <Button href="#contact">Let’s Connect</Button>
                 <a class="about-link" href="#projects">
-                    See my work <Icon name="down" size={17} />
+                    See my work <ArrowDown size={17} stroke-width={1.5} aria-hidden="true" />
                 </a>
             </div>
         </div>
@@ -197,9 +197,6 @@ const introduction = {
     }
     :global(html[data-theme="dark"]) h1 {
         color: #60a5fa;
-    }
-    .name-dot {
-        color: var(--blue);
     }
     .role {
         font: 400 clamp(21px, 2.2vw, 28px)/1.35 var(--font-display);

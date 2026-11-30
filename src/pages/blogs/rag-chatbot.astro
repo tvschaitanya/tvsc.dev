@@ -1,13 +1,13 @@
 ---
-import WritingLayout from '../../layouts/WritingLayout.astro';
-import ChloeArchitecture from '../../components/ChloeArchitecture.astro';
+import Layout from '../../layouts/Layout.astro';
+import ChloeArchitecture from '../../components/art/ChloeArchitecture.astro';
 const decisions = [
   { title: 'Match both meaning and exact names', text: 'Students may describe a program differently from the website, but exact names still matter. I combined semantic search, using Titan Text Embeddings v2, with BM25 keyword search in Weaviate. This supports both kinds of questions, though the results still depend on what has been indexed and how current it is.' },
   { title: 'Search the knowledge base first', text: 'The agent starts with the curated knowledge base. If that does not answer the question, it can search official FSU sites through Exa. I limited each exchange to two knowledge-base searches and one web search to keep the search scope and usage under control.' },
   { title: 'Stream answers from a serverless API', text: 'I hosted FastAPI on AWS Lambda through the Lambda Web Adapter, so there is no continuously running application server to manage. The interface shows text as it arrives, then replaces the draft with the final answer and checked source list. The tradeoffs are startup delays and the possibility that draft text changes after the source check.' },
 ];
 ---
-<WritingLayout title="Chloe: a RAG assistant for CCI, FSU">
+<Layout title="Chloe: a RAG assistant for CCI, FSU">
   <article>
     <p class="kicker">Architecture Case Study</p>
     <p class="lead">I built Chloe to help students and visitors find answers about programs, admissions, and funding at Florida State University’s College of Communication &amp; Information (CCI). It searches official college and university content, links factual answers to their sources, and asks a follow-up question when it needs more detail.</p>
@@ -59,7 +59,7 @@ const decisions = [
     </section>
     <a class="closing-link" href="/#projects">← Explore other projects</a>
   </article>
-</WritingLayout>
+</Layout>
 <style>
   article { margin-top:24px; }
   .kicker { color:var(--orange);font:12px/1.6 var(--font-mono); }

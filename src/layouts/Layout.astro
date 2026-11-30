@@ -1,21 +1,18 @@
 ---
 import "../styles/global.css";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-// Page metadata belongs to the shared document layout.
-const metadata = {
-    siteName: "Chaitanya's Portfolio",
-};
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import { siteName } from "../site";
+
+interface Props {
+    /** Blog pages pass a title and get a minimal page: back link, heading, content. */
+    title?: string;
+}
+const { title } = Astro.props;
 ---
 
 <!doctype html>
-<html
-    lang="en"
-    data-theme="dark"
-    data-type="software"
-    data-radius="sharp"
-    data-buttons="solid"
->
+<html lang="en" data-theme="dark">
     <head>
         <meta charset="utf-8" />
         <meta
@@ -24,9 +21,7 @@ const metadata = {
         />
         <meta name="generator" content={Astro.generator} />
         <meta name="robots" content="noindex" />
-        <meta name="page-type" content="software" />
-        <meta name="site-kind" content="software" />
-        <title>{metadata.siteName}</title>
+        <title>{title ? `${title} — ${siteName}` : siteName}</title>
 
         <meta property="og:type" content="website" />
         <meta name="theme-color" content="#141820" />
@@ -95,15 +90,25 @@ const metadata = {
         </script>
     </head>
     <body>
-        <!-- One complementary blue/orange palette across both themes. -->
-        <Header />
-        <main id="main" tabindex="-1">
-            <slot />
-        </main>
-        <Footer />
-        <script>
-            import { initMotion } from "../scripts/motion";
-            initMotion();
-        </script>
+        {title ? (
+            <main class="wrap writing-page">
+                <a class="back-link" href="/#projects">← Back to portfolio</a>
+                <h1>{title}</h1>
+                <slot />
+            </main>
+        ) : (
+            <>
+                <Header />
+                <main id="main" tabindex="-1">
+                    <slot />
+                </main>
+                <Footer />
+            </>
+        )}
     </body>
 </html>
+<style>
+    .writing-page { padding-block:64px 96px;max-width:1000px; }
+    .back-link { display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--muted);margin-bottom:48px; }
+    h1 { font-size:clamp(40px,6vw,76px);line-height:1.08;letter-spacing:-.05em;margin:0;max-width:18ch; }
+</style>
